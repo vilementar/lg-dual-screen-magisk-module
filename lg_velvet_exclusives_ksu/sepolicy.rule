@@ -1,0 +1,8 @@
+# Reguły SELinux dla LG 3D Sound (aisound / audiosphere) i aplikacji LG
+allow audioserver vendor_file file { execute read open getattr map }
+allow audioserver vendor_configs_file file { read open getattr }
+allow hal_audio_default vendor_file file { execute read open getattr map }
+allow hal_audio_default vendor_configs_file file { read open getattr }
+allow mediacodec vendor_file file { execute read open getattr map }
+allow cameraserver vendor_file file { execute read open getattr map }
+allow hal_camera_default vendor_file file { execute read open getattr map }

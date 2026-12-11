@@ -1,0 +1,52 @@
+<manifest version="1.0" type="device">
+    <hal format="hidl">
+        <name>vendor.lge.hardware.accessory</name>
+        <transport>hwbinder</transport>
+        <fqname>@1.1::IAccessory/default</fqname>
+    </hal>
+    <hal format="hidl">
+        <name>vendor.lge.hardware.accessory.uevent</name>
+        <transport>hwbinder</transport>
+        <fqname>@1.2::IAccessoryUevent/default</fqname>
+    </hal>
+    <hal format="hidl">
+        <name>vendor.lge.hardware.coverdisplay</name>
+        <transport>hwbinder</transport>
+        <fqname>@1.0::ICoverDisplay/default</fqname>
+    </hal>
+    <hal format="hidl">
+        <name>vendor.lge.hardware.display.brightness</name>
+        <transport>hwbinder</transport>
+        <fqname>@1.2::IDisplayBrightness/default</fqname>
+    </hal>
+    <hal format="hidl">
+        <name>vendor.lge.hardware.display.uevent</name>
+        <transport>hwbinder</transport>
+        <fqname>@1.0::IDisplayUevent/default</fqname>
+    </hal>
+    <hal format="hidl">
+        <name>vendor.lge.hardware.dualscreen</name>
+        <transport>hwbinder</transport>
+        <fqname>@1.1::IDualScreen/default</fqname>
+    </hal>
+    <hal format="hidl">
+        <name>vendor.lge.hardware.lpwg</name>
+        <transport>hwbinder</transport>
+        <fqname>@1.4::ILpwg/default</fqname>
+    </hal>
+    <hal format="hidl">
+        <name>vendor.lge.hardware.touch</name>
+        <transport>hwbinder</transport>
+        <fqname>@1.1::ITouch/default</fqname>
+    </hal>
+    <hal format="hidl">
+        <name>vendor.lge.hardware.usb</name>
+        <transport>hwbinder</transport>
+        <fqname>@1.0::ILgeUsb/default</fqname>
+    </hal>
+    <hal format="hidl">
+        <name>vendor.lge.hardware.usb.uevent</name>
+        <transport>hwbinder</transport>
+        <fqname>@1.0::IUsbUEvent/default</fqname>
+    </hal>
+</manifest>

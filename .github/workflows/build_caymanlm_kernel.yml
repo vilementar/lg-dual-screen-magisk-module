@@ -1,0 +1,34 @@
+name: Build LG Velvet (caymanlm) DualScreen + KSU Kernel
+
+on:
+  workflow_dispatch:
+    inputs:
+      kernel_branch:
+        description: "LineageOS kernel branch"
+        required: true
+        default: "lineage-23.2"
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Maximize runner disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android || true
+          df -h
+
+      - name: Build patched LineageOS boot.img with KernelSU
+        env:
+          KERNEL_BRANCH: ${{ github.event.inputs.kernel_branch }}
+        run: |
+          chmod +x lineage_boot/build_lineage_kernel.sh
+          ./lineage_boot/build_lineage_kernel.sh
+
+      - name: Upload boot_caymanlm_ds_ksu.img
+        uses: actions/upload-artifact@v4
+        with:
+          name: boot_caymanlm_ds_ksu
+          path: dist/boot_caymanlm_ds_ksu.img

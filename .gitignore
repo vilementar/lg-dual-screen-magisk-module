@@ -1,0 +1,32 @@
+# Gotowe paczki >100 MB (wrzucaj jako załączniki w GitHub Releases)
+dist/*.zip
+
+# Lokalne kopie zapasowe, rozpakowane bloby i narzędzia binarne
+extracted/
+stock_backup/
+reference/
+tools/
+lineage_boot/boot.img
+lineage_boot/unpacked/
+
+# Tymczasowe pliki robocze i zrzuty ekranu w work/
+work/apktool_fw/
+work/cdh_build/
+work/cdh_res/
+work/cdh_smali/
+work/cdh_smali_build/
+work/ds2fix_dec/
+work/ds2pill/build/
+work/ds2touch_cls/
+work/ds2touch_dex/
+work/ds2touch_smali/
+work/dextool_cls/
+work/l3_tm/
+work/l3_work/
+work/lge_shim/
+work/*.apk
+work/*.apk.idsig
+work/*.dex
+work/*.png
+work/*.txt
+work/*.jks

@@ -1,0 +1,80 @@
+From: LG Velvet Dual Screen KSU Project
+Subject: [PATCH] lge_ds3: retry ds_dp_config on -ENODEV (cold-boot race fix for caymanlm)
+
+Adapted for LineageOS/android_kernel_lge_sm7250 (drivers/usb/misc/lge_ds3.c).
+When booting with Dual Screen attached, lge_ds3 can reach STATE_DS_STARTUP
+a few milliseconds before dp_display_probe() registers the DP SVID handler.
+Without retrying on -ENODEV, stop_usb_host() tears down the host while the
+USB hub is enumerating and wedges dwc3_wq (error -108 until reboot).
+
+--- a/drivers/usb/misc/lge_ds3.c
++++ b/drivers/usb/misc/lge_ds3.c
+@@ -161,6 +161,7 @@
+ 	bool				acc_det_vadc;
+ 	int				acc_det_count;
+ 	int				pd_active;
++	int				dp_cfg_retry;
+ 
+ 	struct usbpd			*usbpd;
+ 
+@@ -412,6 +413,16 @@
+ 	}
+ }
+ 
++/*
++ * ds_dp_config() returns -ENODEV until the DisplayPort USBPD SVID handler has
++ * registered. When booting with Dual Screen attached, retry across that short
++ * probe window instead of tearing down USB host and wedging dwc3_wq.
++ */
++#define DS_DP_CONFIG_RETRY_MS	50
++#define DS_DP_CONFIG_MAX_RETRY	40
++
+ static int ds_dp_config(struct ds3 *ds3, bool config)
+ {
+ 	struct device *dev = ds3->dev;
+@@ -695,6 +706,7 @@
+ 
+ 		dev_info(dev, "%s: DS disconnect\n", __func__);
+ 		ds3->is_ds_connected = false;
++		ds3->dp_cfg_retry = 0;
+ 
+ 		// Secondary USB
+ 		if (is_start_usb_host(ds3)) {
+@@ -738,6 +750,8 @@
+ 	case STATE_UNKNOWN:
+ 	case STATE_DS_STARTUP:
+ 		if (ds3->is_ds_connected) {
++			if (ds3->dp_cfg_retry)
++				goto ds_dp_config_retry;
+ 			dev_dbg(dev, "%s: DS3 is already connected\n",
+ 				__func__);
+ 			goto sm_done;
+@@ -762,15 +776,26 @@
+ 			start_usb_host(ds3);
+ 		}
+ 
++ds_dp_config_retry:
+ 		ret = ds_dp_config(ds3, true);
+ 		if (ret) {
++			if (ret == -ENODEV &&
++			    ds3->dp_cfg_retry < DS_DP_CONFIG_MAX_RETRY) {
++				ds3->dp_cfg_retry++;
++				dev_info(dev, "%s: DP handler not ready, retry %d/%d in %dms\n",
++					 __func__, ds3->dp_cfg_retry,
++					 DS_DP_CONFIG_MAX_RETRY,
++					 DS_DP_CONFIG_RETRY_MS);
++				kick_sm(ds3, DS_DP_CONFIG_RETRY_MS);
++				goto sm_done;
++			}
+ 			ds3->is_ds_connected = false;
++			ds3->dp_cfg_retry = 0;
+ 			stop_usb_host(ds3);
+ 			if (ds3->dd_sw_sel)
+ 				gpiod_direction_output(ds3->dd_sw_sel, 0);
+ 			ds_set_state(ds3, STATE_UNKNOWN);
+ 			goto sm_done;
+ 		}
++		ds3->dp_cfg_retry = 0;
+ 
+ 		ds3->is_dp_hpd_high = false;
+ 		set_ds3_start(true);

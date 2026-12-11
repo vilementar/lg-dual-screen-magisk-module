@@ -1,0 +1,31 @@
+# Reguły SELinux dla LG Velvet All-in-One (Dual Screen HAL + LG 3D Sound + Kamera)
+allow init vendor_file file { execute execute_no_trans map open read getattr }
+allow vendor_init sysfs file { open read write getattr setattr }
+allow vendor_init sysfs_devices_system_cpu file { getattr }
+
+allow su sysfs file { open read write getattr setattr }
+allow su usb_device chr_file { open read write ioctl getattr }
+allow su hidraw_device chr_file { open read write ioctl getattr }
+allow su tty_device chr_file { open read write ioctl getattr }
+allow su uhid_device chr_file { open read write ioctl getattr }
+
+allow hal_dualscreen_default sysfs file { open read write getattr }
+allow hal_dualscreen_default usb_device chr_file { open read write ioctl getattr }
+allow hal_dualscreen_default self capability { sys_boot net_admin }
+
+allow system_server vendor_file file { execute read open getattr }
+allow system_app sysfs file { open read getattr }
+
+allow hwservicemanager vendor_file file { read open getattr }
+allow untrusted_app vendor_lge_hardware_dualscreen_hwservice hwservice_manager find
+allow platform_app vendor_lge_hardware_dualscreen_hwservice hwservice_manager find
+allow system_app vendor_lge_hardware_dualscreen_hwservice hwservice_manager find
+allow system_server vendor_lge_hardware_dualscreen_hwservice hwservice_manager find
+
+allow audioserver vendor_file file { execute read open getattr map }
+allow audioserver vendor_configs_file file { read open getattr }
+allow hal_audio_default vendor_file file { execute read open getattr map }
+allow hal_audio_default vendor_configs_file file { read open getattr }
+allow mediacodec vendor_file file { execute read open getattr map }
+allow cameraserver vendor_file file { execute read open getattr map }
+allow hal_camera_default vendor_file file { execute read open getattr map }

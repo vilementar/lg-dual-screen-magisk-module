@@ -1,0 +1,6 @@
+id=lg_velvet_exclusives_ksu
+name=LG Velvet 3D Sound & Exclusives (caymanlm)
+version=v1.0.0
+versionCode=100
+author=LG Velvet (LM-G900EM) Stock Extraction
+description=Przywraca silnik LG 3D Sound (AI Sound / libaisound + libaise_core + liblgeffectwrapper + AudioSphere), konfiguracje audio LG oraz wybrane aplikacje LG (LG Hi-Fi Recorder, Equalizer, Music, GameLauncher, opcjonalnie LG Camera) na custom ROM-y (KernelSU / Magisk).
