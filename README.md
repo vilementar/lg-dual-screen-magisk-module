@@ -14,7 +14,7 @@ A **Magisk / KernelSU** module and patch set enabling **LG Dual Screen (`LM-G905
 
 1. **Custom Launcher Choice on the Dual Screen (Missing in Stock LG UX!):**
    - Unlike the stock LG software, which locked the second screen to LG's own launcher, this module lets you **pick and permanently use any launcher on the Dual Screen** (`CoverDisplayHome` or any 3rd-party launcher from Google Play such as **Lawnchair**, **Nova Launcher**, **Niagara**, etc.).
-   - Open the launcher picker anytime from the **`LG Dual Screen → Wybierz launcher`** notification action or via the **3-dots (`⋮`)** button next to the search icon in `CoverDisplayHome`.
+   - Open the launcher picker anytime from the **`LG Dual Screen → Choose launcher`** notification action or via the **3-dots (`⋮`)** button next to the search icon in `CoverDisplayHome`.
 2. **Native LG Dual Screen HALs & System Bridge (`dualscreen-bridge.dex`):**
    - Extracted LG Velvet vendor HALs (`dualscreen@1.1`, `coverdisplay@1.0`, `accessory@1.1`, `touch@1.1`, `display.brightness@1.2`, `display.uevent@1.0`, `usb@1.0`), `libusbhost.so`, VINTF manifest fragments, and touch/input configs (`Vendor_1004_Product_637a.idc` / `.kl`).
    - Supervised by [ds2_supervise.sh](lg_velvet_aio_ksu/ds2_supervise.sh) running `DualScreenBridgeDaemon` (`CoverDisplayPowerBridge`, `Ds2PanelPower`, `ScreenWakeWatcher`, `Ds2TouchSync`).
@@ -31,7 +31,7 @@ A **Magisk / KernelSU** module and patch set enabling **LG Dual Screen (`LM-G905
    - **Back:** Swipe inward from the left or right edge of the Dual Screen.
    - **Home:** Quick swipe up from the bottom pill.
    - **Recents:** Swipe up from the bottom pill and hold briefly to open the Dual Screen app switcher overlay.
-   - **Persistent `LG Dual Screen` notification** (shown only when the case is attached) with **`Wyłącz DS2` / `Włącz DS2`** (power toggle) and **`Wybierz launcher`** actions.
+   - **Persistent `LG Dual Screen` notification** (shown only when the case is attached) with **`Turn off DS2` / `Turn on DS2`** (power toggle) and **`Choose launcher`** actions.
 6. **LG 3D Sound & Media:**
    - `libaisound.so`, `libaise_core.so`, `aisound_tune.xml`, `liblgeffectwrapper.so`, `libasphere.so`, `libshoebox.so` with dynamic `audio_effects.xml` injection in [post-fs-data.sh](lg_velvet_aio_ksu/post-fs-data.sh), LG Velvet ringtones/sounds/fonts, and `LGEqualizerSetting` / `LGMusicController` / `LGMusicPicker`.
 
@@ -80,7 +80,7 @@ These files are included in the archive as a base for future porting, **but are 
 ## Known Issues & Limitations
 
 - **Screen sleep / wake-up quirks:**
-  - Hinge-based sleep/wake (`SmartCoverCallback` + `ScreenWakeWatcher` + `TYPE_PROXIMITY` check) can occasionally miss a state transition, take a couple of seconds to wake the second screen after unlocking, or behave inconsistently depending on hinge angle / ambient light. You can always manually toggle the second display via the **`LG Dual Screen`** notification (**`Wyłącz DS2` / `Włącz DS2`**).
+  - Hinge-based sleep/wake (`SmartCoverCallback` + `ScreenWakeWatcher` + `TYPE_PROXIMITY` check) can occasionally miss a state transition, take a couple of seconds to wake the second screen after unlocking, or behave inconsistently depending on hinge angle / ambient light. You can always manually toggle the second display via the **`LG Dual Screen`** notification (**`Turn off DS2` / `Turn on DS2`**).
 - **Front small OLED cover display — UNTESTED:**
   - The Dual Screen case used for development has a **physically damaged front small OLED display**, so it was impossible to test whether clock/notifications render properly on that outer screen (`coverdisplay@1.0-service` and `CoverDisplayPowerBridge` are running, but outer display output is completely unverified).
 - **Rebooting while inserted in the case (`No DP handler found`):**

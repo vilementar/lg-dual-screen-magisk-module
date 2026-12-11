@@ -317,7 +317,7 @@ public class PillService extends AccessibilityService {
             mLastNotifOn = isOn;
 
             NotificationChannel ch = new NotificationChannel(
-                    NOTIF_CHANNEL_ID, "Dual Screen", NotificationManager.IMPORTANCE_LOW);
+                    NOTIF_CHANNEL_ID, getString(R.string.notif_channel_name), NotificationManager.IMPORTANCE_LOW);
             ch.setShowBadge(false);
             nm.createNotificationChannel(ch);
 
@@ -335,14 +335,14 @@ public class PillService extends AccessibilityService {
 
             Notification.Builder nb = new Notification.Builder(this, NOTIF_CHANNEL_ID)
                     .setSmallIcon(android.R.drawable.ic_menu_view)
-                    .setContentTitle("LG Dual Screen")
-                    .setContentText(isOn ? "Second screen: On" : "Second screen: Off")
+                    .setContentTitle(getString(R.string.notif_title))
+                    .setContentText(getString(isOn ? R.string.notif_status_on : R.string.notif_status_off))
                     .setOngoing(true)
                     .setOnlyAlertOnce(true)
                     .addAction(new Notification.Action.Builder(
-                            null, isOn ? "Turn off DS2" : "Turn on DS2", togglePi).build())
+                            null, getString(isOn ? R.string.notif_turn_off : R.string.notif_turn_on), togglePi).build())
                     .addAction(new Notification.Action.Builder(
-                            null, "Choose launcher", pickerPi).build());
+                            null, getString(R.string.notif_choose_launcher), pickerPi).build());
 
             nm.notify(NOTIF_ID, nb.build());
         } catch (Throwable t) {
@@ -503,12 +503,12 @@ public class PillService extends AccessibilityService {
             header.setOrientation(LinearLayout.HORIZONTAL);
             header.setGravity(Gravity.CENTER_VERTICAL);
             TextView title = new TextView(wCtx);
-            title.setText("Recent apps (Dual Screen)");
+            title.setText(getString(R.string.recents_title));
             title.setTextColor(Color.WHITE);
             title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
             header.addView(title, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
 
-            TextView pickerBtn = makeChip(wCtx, dm, "Launcher \u25BE", Color.argb(45, 255, 255, 255));
+            TextView pickerBtn = makeChip(wCtx, dm, getString(R.string.recents_launcher_chip), Color.argb(45, 255, 255, 255));
             pickerBtn.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
@@ -521,7 +521,7 @@ public class PillService extends AccessibilityService {
             plp.rightMargin = dp(dm, 8);
             header.addView(pickerBtn, plp);
 
-            TextView homeBtn = makeChip(wCtx, dm, "Home", Color.argb(60, 255, 255, 255));
+            TextView homeBtn = makeChip(wCtx, dm, getString(R.string.recents_home_chip), Color.argb(60, 255, 255, 255));
             homeBtn.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
@@ -656,7 +656,7 @@ public class PillService extends AccessibilityService {
 
             if (row.getChildCount() == 0) {
                 TextView empty = new TextView(wCtx);
-                empty.setText("No recent apps");
+                empty.setText(getString(R.string.recents_empty));
                 empty.setTextColor(Color.argb(180, 255, 255, 255));
                 empty.setPadding(dp(dm, 8), dp(dm, 12), dp(dm, 8), dp(dm, 12));
                 row.addView(empty);
@@ -737,7 +737,7 @@ public class PillService extends AccessibilityService {
             });
 
             TextView title = new TextView(wCtx);
-            title.setText("Choose Dual Screen launcher");
+            title.setText(getString(R.string.picker_title));
             title.setTextColor(Color.WHITE);
             title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
             title.setPadding(0, 0, 0, dp(dm, 10));

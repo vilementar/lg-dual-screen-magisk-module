@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LG DS2 Pasek Gestów</string>
+    <string name="service_desc">Wyświetla dolny pasek gestów Dual Screen i obsługuje nawigację na drugim ekranie.</string>
+    <string name="notif_channel_name">Dual Screen</string>
+    <string name="notif_title">LG Dual Screen</string>
+    <string name="notif_status_on">Drugi ekran: Włączony</string>
+    <string name="notif_status_off">Drugi ekran: Wyłączony</string>
+    <string name="notif_turn_off">Wyłącz DS2</string>
+    <string name="notif_turn_on">Włącz DS2</string>
+    <string name="notif_choose_launcher">Wybierz launcher</string>
+    <string name="recents_title">Ostatnie aplikacje (Dual Screen)</string>
+    <string name="recents_launcher_chip">Launcher ▾</string>
+    <string name="recents_home_chip">Ekran główny</string>
+    <string name="recents_empty">Brak ostatnich aplikacji</string>
+    <string name="picker_title">Wybierz launcher Dual Screen</string>
+</resources>
