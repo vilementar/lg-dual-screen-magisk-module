@@ -29,10 +29,10 @@ while [ "$(getprop sys.boot_completed)" != "1" ] && [ $i -lt 180 ]; do
 	sleep 1
 	i=$((i + 1))
 done
-log "sys.boot_completed=$(getprop sys.boot_completed) po ${i}s"
+log "sys.boot_completed=$(getprop sys.boot_completed) after ${i}s"
 sleep 4
 
-# Aktywacja paska gestow i nawigacji DS2 (DS2Pill)
+# Enable DS2Pill (gesture bar, launcher picker & notification controls)
 pm enable com.android.launcher3/com.android.launcher3.secondarydisplay.SecondaryDisplayLauncher 2>/dev/null
 if pm path com.lgvelvet.ds2pill > /dev/null 2>&1; then
 	pm grant com.lgvelvet.ds2pill android.permission.POST_NOTIFICATIONS 2>/dev/null
@@ -45,22 +45,22 @@ if pm path com.lgvelvet.ds2pill > /dev/null 2>&1; then
 		*) settings put secure enabled_accessibility_services "${cur_acc}:com.lgvelvet.ds2pill/com.lgvelvet.ds2pill.PillService" ;;
 	esac
 	settings put secure accessibility_enabled 1 2>/dev/null
-	log "[OK] DS2Pill (pasek gestow + nawigacja DS2) aktywne."
+	log "[OK] DS2Pill (gesture bar + DS2 navigation) enabled."
 fi
 
-# Weryfikacja 3D Sound
+# Verify 3D Sound
 if [ -f /vendor/lib64/soundfx/libaisound.so ]; then
-	log "[OK] LG 3D Sound (libaisound.so) aktywne w /vendor/lib64/soundfx/."
+	log "[OK] LG 3D Sound (libaisound.so) active in /vendor/lib64/soundfx/."
 else
-	log "[WARN] Brak libaisound.so w /vendor/lib64/soundfx/ — sprawdź metamoduł KSU (meta-overlayfs)."
+	log "[WARN] Missing libaisound.so in /vendor/lib64/soundfx/ — check KSU overlay metamodule."
 fi
 
-# Weryfikacja sterownika kernela Dual Screen
+# Verify Dual Screen kernel driver
 if [ ! -d /sys/class/dualscreen/ds2 ] && [ ! -d /sys/devices/platform/soc/soc:lge_usb_ds3 ]; then
-	log "[ERR] Brak sterownika kernela lge_usb_ds3 (/sys/class/dualscreen/ds2)."
+	log "[ERR] Missing kernel driver lge_usb_ds3 (/sys/class/dualscreen/ds2)."
 	exit 0
 fi
-log "[OK] Wykryto sterownik kernela lge_usb_ds3."
+log "[OK] Detected kernel driver lge_usb_ds3."
 
 for path in \
   /sys/devices/virtual/input/lge_touch/ds_update_state \

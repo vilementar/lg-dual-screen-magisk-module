@@ -3,4 +3,4 @@ name=LG Velvet (caymanlm) All-in-One KSU
 version=v1.1.0
 versionCode=110
 author=LG Velvet (LM-G900EM) Stock Extraction + KSU Bridge
-description=Kompletny modul KSU/Magisk dla LG Velvet 5G (caymanlm) na Custom ROM: HAL-e Dual Screen, dualscreen-bridge.dex (synchronizacja budzenia, usypiania i dotyku DS2), zmodyfikowany LG CoverDisplayHome (bez userdebug), Launcher3QuickStep bez paska zadan na DS2, DS2Pill (pasek gestow i nawigacja Wstecz/Home/Ostatnie na DS2), LG 3D Sound oraz dzwonki i czcionki LG Velvet.
+description=All-in-One Magisk/KSU module for LG Velvet 5G (caymanlm) on Custom ROMs: Dual Screen HALs, dualscreen-bridge.dex (hinge wake/sleep, proximity fold detection, DS2 touch keep-awake and gestures), patched LG CoverDisplayHome, Launcher3QuickStep without DS2 taskbar, DS2Pill (gesture bar, custom DS2 launcher picker and notification toggle), LG 3D Sound, ringtones and fonts.

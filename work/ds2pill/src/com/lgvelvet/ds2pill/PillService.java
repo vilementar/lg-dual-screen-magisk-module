@@ -336,13 +336,13 @@ public class PillService extends AccessibilityService {
             Notification.Builder nb = new Notification.Builder(this, NOTIF_CHANNEL_ID)
                     .setSmallIcon(android.R.drawable.ic_menu_view)
                     .setContentTitle("LG Dual Screen")
-                    .setContentText(isOn ? "Drugi ekran: Włączony" : "Drugi ekran: Wyłączony")
+                    .setContentText(isOn ? "Second screen: On" : "Second screen: Off")
                     .setOngoing(true)
                     .setOnlyAlertOnce(true)
                     .addAction(new Notification.Action.Builder(
-                            null, isOn ? "Wyłącz DS2" : "Włącz DS2", togglePi).build())
+                            null, isOn ? "Turn off DS2" : "Turn on DS2", togglePi).build())
                     .addAction(new Notification.Action.Builder(
-                            null, "Wybierz launcher", pickerPi).build());
+                            null, "Choose launcher", pickerPi).build());
 
             nm.notify(NOTIF_ID, nb.build());
         } catch (Throwable t) {
@@ -503,7 +503,7 @@ public class PillService extends AccessibilityService {
             header.setOrientation(LinearLayout.HORIZONTAL);
             header.setGravity(Gravity.CENTER_VERTICAL);
             TextView title = new TextView(wCtx);
-            title.setText("Ostatnie aplikacje (Dual Screen)");
+            title.setText("Recent apps (Dual Screen)");
             title.setTextColor(Color.WHITE);
             title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
             header.addView(title, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
@@ -521,7 +521,7 @@ public class PillService extends AccessibilityService {
             plp.rightMargin = dp(dm, 8);
             header.addView(pickerBtn, plp);
 
-            TextView homeBtn = makeChip(wCtx, dm, "Ekran główny", Color.argb(60, 255, 255, 255));
+            TextView homeBtn = makeChip(wCtx, dm, "Home", Color.argb(60, 255, 255, 255));
             homeBtn.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
@@ -656,7 +656,7 @@ public class PillService extends AccessibilityService {
 
             if (row.getChildCount() == 0) {
                 TextView empty = new TextView(wCtx);
-                empty.setText("Brak ostatnich aplikacji");
+                empty.setText("No recent apps");
                 empty.setTextColor(Color.argb(180, 255, 255, 255));
                 empty.setPadding(dp(dm, 8), dp(dm, 12), dp(dm, 8), dp(dm, 12));
                 row.addView(empty);
@@ -737,7 +737,7 @@ public class PillService extends AccessibilityService {
             });
 
             TextView title = new TextView(wCtx);
-            title.setText("Wybierz launcher Dual Screen");
+            title.setText("Choose Dual Screen launcher");
             title.setTextColor(Color.WHITE);
             title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
             title.setPadding(0, 0, 0, dp(dm, 10));
